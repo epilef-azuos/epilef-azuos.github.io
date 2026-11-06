@@ -1,329 +1,551 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Felipe Assis de Souza | Engenharia de Software</title>
-  <meta name="description" content="Engenheiro de Software com foco em .NET 8/9, Sistemas Distribuídos e System Design." />
-  
-  <!-- Fontes Google -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felipe Assis de Souza | Desenvolvedor .NET</title>
+  <meta name="description" content="Desenvolvedor .NET Full Stack com mais de 6 anos em plataformas SaaS de RH e Admissão Digital. Integrações, SQL Server, mensageria e arquitetura.">
+  <meta property="og:title" content="Felipe Assis de Souza | Desenvolvedor .NET">
+  <meta property="og:description" content="Integrações, SQL Server, mensageria e arquitetura em .NET. Projetos e experiência.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://epilef-azuos.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23116149'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23fff'%3EFA%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Fira Code', 'monospace'],
-          },
-          colors: {
-            background: '#0a0a0a',
-            surface: '#121212',
-            surfaceHover: '#1a1a1a',
-            borderPrimary: 'rgba(255,255,255,0.1)',
-            brand: {
-              400: '#818cf8',
-              500: '#6366f1',
-            }
-          }
-        }
+  <style>
+    /* ---------- Tokens ---------- */
+    :root {
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --ink: #14201c;
+      --muted: #56635e;
+      --line: #d8ded9;
+      --road: #116149;        /* verde de placa de rodovia */
+      --road-ink: #ffffff;
+      --signal: #f2b705;      /* amarelo de sinalização */
+      --signal-ink: #2b2200;
+      --focus: #0b5ad9;
+      --radius-lg: 14px;
+      --radius-sm: 6px;
+      --max: 1040px;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1714;
+      --surface: #16211d;
+      --ink: #e6ece8;
+      --muted: #9aa8a2;
+      --line: #2a3832;
+      --road: #3fb58a;
+      --road-ink: #0b1712;
+      --signal: #f2b705;
+      --signal-ink: #2b2200;
+      --focus: #7fb4ff;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1714;
+        --surface: #16211d;
+        --ink: #e6ece8;
+        --muted: #9aa8a2;
+        --line: #2a3832;
+        --road: #3fb58a;
+        --road-ink: #0b1712;
+        --focus: #7fb4ff;
+        color-scheme: dark;
       }
     }
-  </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <style>
-    body { background-color: #0a0a0a; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a0a0a; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #555; }
-    
-    /* Efeito de brilho sutil nos cards */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-      backdrop-filter: blur(10px);
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.3);
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+    a { color: var(--road); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { line-height: 1.15; margin: 0; }
+    p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- Header ---------- */
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+    .nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover { color: var(--ink); }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
     }
-    
-    .gradient-text {
-      background: linear-gradient(to right, #fff, #a5b4fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .theme-btn svg { width: 18px; height: 18px; }
+    @media (max-width: 560px) { .nav a.opt { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 64px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 20px;
+    }
+    .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--road); box-shadow: 0 0 0 4px color-mix(in srgb, var(--road) 20%, transparent); }
+    .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.6rem); font-weight: 700; letter-spacing: -0.025em; }
+    .hero .role { font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 500; margin-top: 10px; }
+    .hero .pitch { color: var(--muted); margin-top: 18px; max-width: 34em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line);
+      color: var(--ink); background: var(--surface);
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--road); color: var(--road-ink); border-color: var(--road); }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
+
+    /* Flow: o elemento memorável */
+    .flow {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 24px 24px 20px;
+    }
+    .flow h2 { font-size: 15px; font-weight: 600; }
+    .flow .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .steps-wrap { position: relative; margin-top: 20px; }
+    .steps { list-style: none; position: relative; }
+    .steps::before {
+      content: ""; position: absolute; left: 15px; top: 16px; bottom: 40px; width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 10px);
+    }
+    .packet {
+      position: absolute; z-index: 2; left: 10px; top: 4px; width: 12px; height: 12px; border-radius: 3px;
+      background: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 30%, transparent);
+      animation: travel 5.5s cubic-bezier(.6,0,.3,1) 0.6s infinite;
+    }
+    @keyframes travel {
+      0%   { transform: translateY(0); opacity: 0; }
+      6%   { opacity: 1; }
+      22%  { transform: translateY(0); }
+      34%  { transform: translateY(var(--s2)); }
+      50%  { transform: translateY(var(--s2)); }
+      62%  { transform: translateY(var(--s3)); }
+      74%  { transform: translateY(var(--s3)); }
+      86%  { transform: translateY(var(--s4)); opacity: 1; }
+      100% { transform: translateY(var(--s4)); opacity: 0; }
+    }
+    .step { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 6px 0 14px; position: relative; }
+    .step .n {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+      background: var(--surface); border: 2px solid var(--road); color: var(--road); position: relative; z-index: 1;
+    }
+    .step strong { display: block; font-weight: 600; font-size: 15.5px; }
+    .step span { font-size: 14px; color: var(--muted); }
+    .step code { font-family: var(--mono); font-size: 12.5px; background: color-mix(in srgb, var(--road) 10%, transparent); color: var(--ink); padding: 1px 6px; border-radius: 4px; }
+    .flow .foot { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+    .sec-head h2 { font-size: 1.5rem; letter-spacing: -0.015em; }
+    .sec-body { min-width: 0; }
+    .lead { max-width: 40em; }
+    .lead + .lead { margin-top: 14px; }
+    .muted { color: var(--muted); }
+
+    /* Sobre: agora */
+    .now { margin-top: 24px; border-left: 3px solid var(--signal); padding: 4px 0 4px 18px; }
+    .now h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .now ul { list-style: none; }
+    .now li { color: var(--muted); font-size: 15.5px; }
+    .now li + li { margin-top: 4px; }
+
+    /* Competências */
+    .skills { display: grid; gap: 0; }
+    .skill-row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .skill-row:first-child { padding-top: 0; }
+    .skill-row dt { font-weight: 600; font-size: 15.5px; }
+    .skill-row dd { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    /* Projetos */
+    .featured {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px;
+    }
+    .featured .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .featured h3 { font-size: 1.6rem; letter-spacing: -0.015em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .pill.wip { background: var(--signal); color: var(--signal-ink); }
+    .pill.done { background: color-mix(in srgb, var(--road) 14%, transparent); color: var(--road); }
+    .featured .desc { margin-top: 12px; max-width: 42em; }
+    .phases { margin-top: 20px; }
+    .phases .label { font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+    .bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; list-style: none; }
+    .bar li { height: 8px; border-radius: 2px; background: var(--line); }
+    .bar li.ok { background: var(--road); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; }
+    .cols h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; }
+    .cols ul { list-style: none; }
+    .cols li { font-size: 15px; color: var(--muted); padding-left: 16px; position: relative; }
+    .cols li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 1px; background: var(--road); }
+    .cols li + li { margin-top: 4px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; list-style: none; }
+    .stack li { font-size: 13px; padding: 3px 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--muted); }
+    .repo-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 600; font-size: 15px; }
+    .repo-link svg { width: 16px; height: 16px; }
+
+    .projects { list-style: none; margin-top: 12px; }
+    .project { padding: 24px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
+    .project:last-child { border-bottom: 0; padding-bottom: 0; }
+    .project h3 { font-size: 1.15rem; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .project p { color: var(--muted); font-size: 15.5px; margin-top: 6px; max-width: 40em; }
+    .project .stack { margin-top: 12px; }
+    .project .repo-link { margin-top: 2px; align-self: start; }
+
+    /* Experiência */
+    .timeline { list-style: none; }
+    .job { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 0 0 28px; }
+    .job:last-child { padding-bottom: 0; }
+    .job .when { font-size: 14px; color: var(--muted); padding-top: 3px; }
+    .job h3 { font-size: 1.1rem; }
+    .job .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .job ul { list-style: none; margin-top: 10px; }
+    .job li { font-size: 15.5px; padding-left: 16px; position: relative; }
+    .job li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 2px; background: var(--muted); }
+    .job li + li { margin-top: 5px; }
+    .earlier { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+    /* Contato */
+    .contact-mail { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -0.015em; word-break: break-all; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 880px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .sec-head { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .hero { padding: 40px 0; }
+      section { padding: 44px 0; }
+      .skill-row, .job { grid-template-columns: 1fr; gap: 4px; }
+      .cols { grid-template-columns: 1fr; }
+      .featured { padding: 20px; }
+      .project { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .packet { animation: none; display: none; }
     }
   </style>
 </head>
-<body class="text-zinc-300 font-sans antialiased min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col">
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-50 w-full border-b border-white/5 bg-[#0a0a0a]/80 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-mono text-sm font-semibold tracking-tight text-white flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-        epilef-azuos
-      </a>
-      <div class="flex items-center gap-6 text-sm font-medium">
-        <a href="#projetos" class="hover:text-white transition">Projetos</a>
-        <a href="#terminal" class="hover:text-white transition">Quickstart</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#">Felipe Assis</a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#sobre" class="opt">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia" class="opt">Experiência</a>
+        <a href="#contato">Contato</a>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Alternar tema claro e escuro">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="status"><span class="dot" aria-hidden="true"></span>Disponível para vagas remotas</p>
+          <h1>Felipe Assis de Souza</h1>
+          <p class="role">Desenvolvedor .NET Full Stack</p>
+          <p class="pitch">Há mais de 6 anos construo e mantenho plataformas SaaS de Admissão Digital e RH, do legado em ASP.NET MVC às Web APIs em .NET moderno. Meu forte é fazer sistemas conversarem com segurança: integrações, SQL Server e mensageria.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projetos">Ver projetos</a>
+            <a class="btn" href="curriculo-felipe-assis.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              Baixar currículo
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/felipeassissouza/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <aside class="flow" aria-labelledby="flow-title">
+          <h2 id="flow-title">Como um pedido atravessa o OrderEngine</h2>
+          <p class="sub">Um dos meus projetos, sem cobrança duplicada e sem evento perdido.</p>
+          <div class="steps-wrap">
+          <span class="packet" aria-hidden="true"></span>
+          <ol class="steps" id="steps">
+            <li class="step"><span class="n">1</span><div><strong>A API recebe o pedido</strong><span>A chave <code>Idempotency-Key</code> é checada no Redis antes de qualquer gravação.</span></div></li>
+            <li class="step"><span class="n">2</span><div><strong>Pedido e evento na mesma transação</strong><span>O PostgreSQL grava os dois juntos, no padrão Transactional Outbox.</span></div></li>
+            <li class="step"><span class="n">3</span><div><strong>O evento vai para o RabbitMQ</strong><span>Um publicador em background lê o Outbox e entrega ao menos uma vez.</span></div></li>
+            <li class="step"><span class="n">4</span><div><strong>O worker processa com segurança</strong><span>Lock distribuído no Redis protege o estoque; falhas seguem para a DLQ.</span></div></li>
+          </ol>
+          <p class="foot"><a href="https://github.com/epilef-azuos/OrderEngine-DotNet9-Docker" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+        </aside>
       </div>
     </div>
-  </nav>
 
-  <main class="flex-grow max-w-6xl mx-auto px-6 py-16 space-y-24">
-
-    <!-- Hero Section -->
-    <header class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-10">
-      <div class="max-w-2xl space-y-6 w-full">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-indigo-300">
-          <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Senior-Minded Software Engineer
-        </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-          Construindo <span class="gradient-text">Sistemas Distribuídos</span> de alta performance.
-        </h1>
-        <p class="text-lg text-zinc-400 leading-relaxed">
-          Especialista em ecossistema <strong>.NET 8/9</strong>. Foco em arquiteturas resilientes, baixa latência (Write-Behind, Caching) e integridade transacional (Outbox Pattern, Mensageria) com governança estrita de código.
-        </p>
-        
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="https://github.com/epilef-azuos" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 transition">
-            <i data-lucide="github" class="w-4 h-4"></i> Meu GitHub
-          </a>
-          <a href="https://linkedin.com/in/felipeassissouza" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium transition">
-            <i data-lucide="linkedin" class="w-4 h-4 text-[#0A66C2]"></i> LinkedIn
-          </a>
-        </div>
-      </div>
-
-      <!-- Quick Metrics (Estilo Vercel) -->
-      <div class="grid grid-cols-2 gap-4 w-full sm:w-auto mt-8 lg:mt-0">
-        <div class="glass-card p-5 rounded-xl flex flex-col justify-center items-start min-w-[140px]">
-          <span class="text-3xl font-bold font-mono text-white">&lt; 5<span class="text-lg text-zinc-500">ms</span></span>
-          <span class="text-xs text-zinc-400 mt-1">Latência Fast Path</span>
-        </div>
-        <div class="glass-card p-5 rounded-xl flex flex-col justify-center items-start min-w-[140px]">
-          <span class="text-3xl font-bold font-mono text-white">0<span class="text-lg text-zinc-500"> mocks</span></span>
-          <span class="text-xs text-zinc-400 mt-1">Testcontainers UI</span>
-        </div>
-        <div class="glass-card p-5 rounded-xl flex flex-col justify-center items-start min-w-[140px]">
-          <span class="text-3xl font-bold font-mono text-white">100<span class="text-lg text-zinc-500">%</span></span>
-          <span class="text-xs text-zinc-400 mt-1">Metodologia SDD</span>
-        </div>
-        <div class="glass-card p-5 rounded-xl flex flex-col justify-center items-start min-w-[140px]">
-          <span class="text-3xl font-bold font-mono text-white">.NET<span class="text-lg text-indigo-400"> 9</span></span>
-          <span class="text-xs text-zinc-400 mt-1">Ecossistema Moderno</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Projetos / Portfólio (Bento Grid) -->
-    <section id="projetos" class="space-y-8">
-      <div>
-        <h2 class="text-2xl font-bold text-white tracking-tight">Showcase de Arquitetura</h2>
-        <p class="text-sm text-zinc-400 mt-1">Projetos documentados com Architectural Decision Records (ADRs) e CI automatizada.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        <!-- Projeto 1: NanoLink -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-mono">
-                Vertical Slice Architecture
-              </div>
-              <img src="https://github.com/epilef-azuos/NanoLink-Net9-Docker-SQL-Redis/actions/workflows/ci.yml/badge.svg" alt="CI" class="h-4 opacity-80 group-hover:opacity-100 transition">
-            </div>
-            <h3 class="text-2xl font-bold text-white mb-2">NanoLink</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Encurtador de URLs resiliente projetado para ingestão analítica assíncrona. O clique do usuário nunca bloqueia a resposta, e a gravação ocorre em lote no background.
-            </p>
-            
-            <!-- Resumo dos ADRs -->
-            <div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-6 space-y-2">
-              <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-2">Principais Decisões (ADRs)</h4>
-              <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
-                <li><span class="text-indigo-300">ADR 0003:</span> Write-Behind via <strong>Bounded Channels</strong> (DropOldest).</li>
-                <li><span class="text-indigo-300">ADR 0004:</span> Negative Caching anti-penetração e <strong>Jitter</strong> anti-stampede.</li>
-                <li><span class="text-indigo-300">ADR 0005:</span> Geolocalização e User-Agent 100% <strong>Offline</strong>.</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-            <div class="flex gap-2 text-zinc-500">
-              <i data-lucide="database" class="w-4 h-4" title="PostgreSQL 16 & Redis 7"></i>
-              <i data-lucide="container" class="w-4 h-4" title="Docker Compose"></i>
-            </div>
-            <a href="https://github.com/epilef-azuos/NanoLink-Net9-Docker-SQL-Redis" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-indigo-400 transition bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10">
-              Explorar Repositório & Docs <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 2: OrderEngine -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-mono">
-                Event-Driven & Mensageria
-              </div>
-            </div>
-            <h3 class="text-2xl font-bold text-white mb-2">OrderEngine</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Motor de processamento distribuído de pedidos. Focado em garantir que falhas de rede entre banco relacional e filas de mensageria não gerem cobranças duplicadas ou pedidos órfãos.
-            </p>
-            
-            <!-- Resumo dos ADRs -->
-            <div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-6 space-y-2">
-              <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-2">Design Patterns Aplicados</h4>
-              <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
-                <li>Garantia atômica com <strong>Transactional Outbox Pattern</strong>.</li>
-                <li>Controle de concorrência com <strong>Redis Distributed Lock</strong>.</li>
-                <li>Consumidor idempotente com Ack manual e roteamento <strong>DLQ</strong>.</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-            <div class="flex gap-2 text-zinc-500">
-              <i data-lucide="network" class="w-4 h-4" title="RabbitMQ"></i>
-              <i data-lucide="file-json" class="w-4 h-4" title="Clean Architecture"></i>
-            </div>
-            <a href="https://github.com/epilef-azuos/OrderEngine-DotNet9-Docker" target="_blank" class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-indigo-400 transition bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10">
-              Explorar Repositório & Docs <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 3: UsersApi -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-mono">
-                Clean Architecture & SDD
-              </div>
-              <img src="https://github.com/epilef-azuos/SpecDriven-UsersApi-DotNet8/actions/workflows/ci.yml/badge.svg" alt="CI" class="h-4 opacity-80 group-hover:opacity-100 transition">
-            </div>
-            <h3 class="text-2xl font-bold text-white mb-2">Users API</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              API RESTful governada integralmente pela metodologia de engenharia SDD (Spec-Driven Development), focada na proteção arquitetural ao codificar com Inteligência Artificial.
-            </p>
-            
-            <div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-6 space-y-2">
-              <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-2">Highlights</h4>
-              <ul class="text-sm text-zinc-300 space-y-1.5 list-disc list-inside">
-                <li>Governança via arquivos <strong>SPEC, PLAN e constitution</strong>.</li>
-                <li>Segurança robusta: Autenticação JWT Role-Based e BCrypt.</li>
-                <li>Alta cobertura com testes unitários (Moq, FluentAssertions).</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-            <a href="https://github.com/epilef-azuos/SpecDriven-UsersApi-DotNet8" target="_blank" class="w-full inline-flex justify-center items-center gap-2 text-sm font-medium text-white hover:text-indigo-400 transition bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10">
-              Explorar Metodologia SDD no GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 4: ProductCatalog -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-mono">
-                CQRS Pattern
-              </div>
-            </div>
-            <h3 class="text-2xl font-bold text-white mb-2">ProductCatalog</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Implementação "By the Book" do padrão CQRS utilizando a biblioteca MediatR. Foco no isolamento rigoroso entre operações de leitura (Queries) e escrita (Commands) em domínio rico.
-            </p>
-          </div>
-          
-          <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-            <a href="https://github.com/epilef-azuos/ProductCatalog_CQRS" target="_blank" class="w-full inline-flex justify-center items-center gap-2 text-sm font-medium text-white hover:text-indigo-400 transition bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10">
-              Ver Repositório <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Terminal Section -->
-    <section id="terminal" class="max-w-4xl mx-auto space-y-6 pt-10">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Experimente a Infraestrutura</h2>
-        <p class="text-sm text-zinc-400 mt-2">Os repositórios são containerizados. Um comando sobe API, PostgeSQL, Redis e aplica as migrations.</p>
-      </div>
-
-      <div class="rounded-xl bg-[#121212] border border-white/10 shadow-2xl overflow-hidden font-mono text-sm">
-        <div class="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-[#1a1a1a]">
-          <div class="flex gap-2">
-            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-            <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-            <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-          </div>
-          <button onclick="copyCommand()" id="copy-btn" class="text-xs text-zinc-400 hover:text-white transition flex items-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
-          </button>
-        </div>
-        <div class="p-6 text-zinc-300 overflow-x-auto">
-          <div class="text-zinc-600 mb-2"># Clone e inicie o NanoLink com banco e cache reais</div>
-          <div class="whitespace-nowrap" id="cli-command">
-            <span class="text-indigo-400">git clone</span> https://github.com/epilef-azuos/NanoLink-Net9-Docker-SQL-Redis.git<br>
-            <span class="text-indigo-400">cd</span> NanoLink-Net9-Docker-SQL-Redis<br>
-            <span class="text-indigo-400">docker compose</span> up --build -d
+    <!-- Sobre -->
+    <section id="sobre" aria-labelledby="sobre-t">
+      <div class="wrap sec-head">
+        <h2 id="sobre-t">Sobre</h2>
+        <div class="sec-body">
+          <p class="lead">Passei minha carreira em produtos de RH: esteiras de admissão digital usadas por grandes empresas, com documentos, regras trabalhistas e dados sensíveis sob a LGPD. Lá aprendi a manter legado funcionando, otimizar SQL Server e integrar com folha de pagamento e departamento pessoal.</p>
+          <p class="lead">Hoje aprofundo arquitetura em projetos abertos no GitHub, todos com Docker, testes e CI. Escrevo especificações e registro decisões em ADRs antes de codar, e uso IA como ferramenta de trabalho, não como atalho.</p>
+          <div class="now">
+            <h3>Agora</h3>
+            <ul>
+              <li>Construindo o FreightHub, uma plataforma de frete em .NET 10</li>
+              <li>Estudando para a certificação Azure Fundamentals (AZ-900)</li>
+              <li>Praticando Angular para projetos full stack</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Competências -->
+    <section id="competencias" aria-labelledby="comp-t">
+      <div class="wrap sec-head">
+        <h2 id="comp-t">Competências</h2>
+        <dl class="sec-body skills">
+          <div class="skill-row"><dt>Backend</dt><dd>C#, .NET 5 a 10, .NET Framework, ASP.NET Core Web API, ASP.NET MVC, Worker Services, Entity Framework Core, Dapper</dd></div>
+          <div class="skill-row"><dt>Arquitetura</dt><dd>Clean Architecture, DDD, CQRS, monólito modular, SOLID, Transactional Outbox, idempotência</dd></div>
+          <div class="skill-row"><dt>Dados e mensageria</dt><dd>SQL Server, PostgreSQL, Redis, RabbitMQ, APIs REST e OpenAPI</dd></div>
+          <div class="skill-row"><dt>Qualidade e entrega</dt><dd>xUnit, Testcontainers, Docker, GitHub Actions, Git e code review</dd></div>
+          <div class="skill-row"><dt>Frontend</dt><dd>JavaScript, TypeScript, Razor, jQuery, HTML e CSS, Bootstrap</dd></div>
+          <div class="skill-row"><dt>Também</dt><dd>JWT, LGPD, Azure (fundamentos), Scrum e Kanban</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" aria-labelledby="proj-t">
+      <div class="wrap sec-head">
+        <h2 id="proj-t">Projetos</h2>
+        <div class="sec-body">
+          <article class="featured">
+            <div class="top">
+              <h3>FreightHub</h3>
+              <span class="pill wip">Em desenvolvimento</span>
+            </div>
+            <p class="desc">API de frete rodoviário que conecta embarcadores, transportadoras e operadores. É um monólito modular com CQRS e bases de escrita e leitura separadas, pensado para evoluir sem virar um emaranhado.</p>
+            <div class="phases">
+              <p class="label"><span>Roadmap</span><span>Fase 2 de 6 concluída</span></p>
+              <ol class="bar" aria-label="2 de 6 fases concluídas">
+                <li class="ok" title="Fase 1: fundação e máquina de estados"></li>
+                <li class="ok" title="Fase 2: escrita, validação e CI"></li>
+                <li title="Fase 3: leitura com MongoDB"></li>
+                <li title="Fase 4: integração com parceiros"></li>
+                <li title="Fase 5: módulos Carriers e Settlement"></li>
+                <li title="Fase 6: observabilidade e performance"></li>
+              </ol>
+            </div>
+            <div class="cols">
+              <div>
+                <h4>Pronto</h4>
+                <ul>
+                  <li>Estrutura modular e building blocks</li>
+                  <li>Máquina de estados da carga com testes</li>
+                  <li>EF Core 10, MediatR e FluentValidation</li>
+                  <li>Documentação OpenAPI com Scalar e CI</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Próximas fases</h4>
+                <ul>
+                  <li>RabbitMQ com MassTransit e Outbox</li>
+                  <li>Projeções de leitura no MongoDB</li>
+                  <li>Integração resiliente com parceiros</li>
+                  <li>Keycloak e OpenTelemetry</li>
+                </ul>
+              </div>
+            </div>
+            <ul class="stack" aria-label="Tecnologias">
+              <li>.NET 10</li><li>PostgreSQL</li><li>EF Core</li><li>MediatR</li><li>Docker</li><li>GitHub Actions</li>
+            </ul>
+            <a class="repo-link" href="https://github.com/epilef-azuos/freighthub-logtech-api" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+              Ver repositório
+            </a>
+          </article>
+
+          <ul class="projects">
+            <li class="project">
+              <div>
+                <h3>OrderEngine <span class="pill done">Concluído</span></h3>
+                <p>Processamento de pedidos e pagamentos que não cobra duas vezes nem perde eventos quando a rede ou o broker falham.</p>
+                <ul class="stack" aria-label="Tecnologias"><li>.NET 9</li><li>PostgreSQL</li><li>RabbitMQ</li><li>Redis</li><li>Testcontainers</li></ul>
+              </div>
+              <a class="repo-link" href="https://github.com/epilef-azuos/OrderEngine-DotNet9-Docker" target="_blank" rel="noopener">Repositório</a>
+            </li>
+            <li class="project">
+              <div>
+                <h3>Users API <span class="pill done">Concluído</span></h3>
+                <p>API de usuários construída com Spec-Driven Development: especificação, plano e regras antes do código, com autenticação JWT e refresh token.</p>
+                <ul class="stack" aria-label="Tecnologias"><li>.NET 8</li><li>Clean Architecture</li><li>CQRS</li><li>JWT</li></ul>
+              </div>
+              <a class="repo-link" href="https://github.com/epilef-azuos/SpecDriven-UsersApi-DotNet8" target="_blank" rel="noopener">Repositório</a>
+            </li>
+            <li class="project">
+              <div>
+                <h3>NanoLink <span class="pill done">Concluído</span></h3>
+                <p>Encurtador de URLs em que o clique nunca espera pelo banco: as estatísticas são gravadas em lote, em segundo plano. Decisões registradas em ADRs.</p>
+                <ul class="stack" aria-label="Tecnologias"><li>.NET</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul>
+              </div>
+              <a class="repo-link" href="https://github.com/epilef-azuos/NanoLink-Net9-Docker-SQL-Redis" target="_blank" rel="noopener">Repositório</a>
+            </li>
+            <li class="project">
+              <div>
+                <h3>SmartExchange <span class="pill done">Concluído</span></h3>
+                <p>Gateway de câmbio com a regra de conversão e spread isolada do resto do sistema e cotações em cache.</p>
+                <ul class="stack" aria-label="Tecnologias"><li>.NET</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li></ul>
+              </div>
+              <a class="repo-link" href="https://github.com/epilef-azuos/SmartExchange-DotNet9-Redis-Docker" target="_blank" rel="noopener">Repositório</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia" aria-labelledby="exp-t">
+      <div class="wrap sec-head">
+        <h2 id="exp-t">Experiência</h2>
+        <ol class="sec-body timeline">
+          <li class="job">
+            <p class="when">2024 a 2026</p>
+            <div>
+              <h3>Software Developer</h3>
+              <p class="org">LG lugar de gente, plataforma Gen.te Contrata</p>
+              <ul>
+                <li>Web APIs e Worker Services em .NET para a esteira de admissão e a integração com folha de pagamento.</li>
+                <li>Camada de dados com Entity Framework Core e Dapper, e otimização de consultas no SQL Server.</li>
+                <li>Regras de contratação em conformidade com a LGPD e resolução de incidentes em produção.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="when">2020 a 2024</p>
+            <div>
+              <h3>Desenvolvedor .NET Full Stack</h3>
+              <p class="org">UnicoRH, plataforma SaaS de Admissão Digital</p>
+              <ul>
+                <li>Módulos da esteira de admissão em C#, .NET Framework e ASP.NET MVC, com portais para candidatos.</li>
+                <li>Modelagem SQL Server com procedures, views e consultas otimizadas.</li>
+                <li>Integração com sistemas legados de folha e RH, reduzindo trabalho manual.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="when">2017 a 2020</p>
+            <div>
+              <h3>Antes do desenvolvimento</h3>
+              <p class="earlier">Estágio em infraestrutura de TI na Textil Tecnicor e atendimento de alta criticidade na Atento, onde aprendi a lidar com clientes sob pressão.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" aria-labelledby="cont-t">
+      <div class="wrap sec-head">
+        <h2 id="cont-t">Contato</h2>
+        <div class="sec-body">
+          <p class="muted">Aberto a vagas remotas de desenvolvimento .NET. A forma mais rápida de falar comigo é por e-mail.</p>
+          <p style="margin-top:10px"><a class="contact-mail" href="mailto:assisdesouza.felipe55@outlook.com">assisdesouza.felipe55@outlook.com</a></p>
+          <div class="contact-links">
+            <a class="btn" href="https://www.linkedin.com/in/felipeassissouza/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/epilef-azuos" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="curriculo-felipe-assis.pdf" download>Baixar currículo</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="border-t border-white/5 bg-[#050505] mt-auto">
-    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-      <p>© 2026 Felipe Assis de Souza. Construído com resiliência.</p>
-      <div class="flex gap-6">
-        <a href="https://github.com/epilef-azuos" class="hover:text-white transition">GitHub</a>
-        <a href="https://linkedin.com/in/felipeassissouza" class="hover:text-white transition">LinkedIn</a>
-      </div>
-    </div>
+  <footer>
+    <div class="wrap">Felipe Assis de Souza, Guarulhos/SP. Site estático publicado no GitHub Pages.</div>
   </footer>
 
   <script>
-    // Inicializa ícones
-    lucide.createIcons();
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-btn');
+      var moon = document.getElementById('icon-moon');
+      var sun = document.getElementById('icon-sun');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
 
-    // Copiar comando do terminal
-    function copyCommand() {
-      const command = `git clone https://github.com/epilef-azuos/NanoLink-Net9-Docker-SQL-Redis.git && cd NanoLink-Net9-Docker-SQL-Redis && docker compose up --build -d`;
-      navigator.clipboard.writeText(command).then(() => {
-        const btn = document.getElementById('copy-btn');
-        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Copiado`;
-        lucide.createIcons();
-        setTimeout(() => {
-          btn.innerHTML = `<i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar`;
-          lucide.createIcons();
-        }, 2000);
+      function isDark() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function paint() {
+        var dark = isDark();
+        moon.hidden = dark; sun.hidden = !dark;
+        btn.setAttribute('aria-pressed', String(dark));
+      }
+      btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        paint();
       });
-    }
+      paint();
+    })();
+
+    (function () {
+      var steps = document.querySelectorAll('#steps .step .n');
+      var packet = document.querySelector('.steps-wrap .packet');
+      if (!steps.length || !packet) return;
+      function place() {
+        var list = document.getElementById('steps').getBoundingClientRect();
+        var ys = Array.prototype.map.call(steps, function (s) {
+          var r = s.getBoundingClientRect();
+          return r.top - list.top + r.height / 2 - 6;
+        });
+        packet.style.top = ys[0] + 'px';
+        packet.style.setProperty('--s2', (ys[1] - ys[0]) + 'px');
+        packet.style.setProperty('--s3', (ys[2] - ys[0]) + 'px');
+        packet.style.setProperty('--s4', (ys[3] - ys[0]) + 'px');
+      }
+      place();
+      window.addEventListener('resize', place);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    })();
   </script>
 </body>
 </html>

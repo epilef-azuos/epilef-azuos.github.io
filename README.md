@@ -1,26 +1,38 @@
-# 🌐 epilef-azuos.github.io — Portal Técnico & Showcase de Engenharia
+# epilef-azuos.github.io
 
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-success?logo=github&logoColor=white)](https://epilef-azuos.github.io)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
-![Vanilla JS](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
-![Zero Build Step](https://img.shields.io/badge/Architecture-Zero--Build-blue)
+Portfólio de **Felipe Assis de Souza**, desenvolvedor .NET Full Stack.
 
-Portal profissional e vitrine técnica de **Felipe Assis de Souza**. Construído com foco em alta performance, carregamento instantâneo e demonstração prática de projetos em **.NET 8/9, Sistemas Distribuídos, System Design e Arquitetura de Software**.
+**Acesse:** [epilef-azuos.github.io](https://epilef-azuos.github.io)
 
----
+## O que tem no site
 
-## 🚀 Destaques da Implementação
+- **Sobre e competências:** experiência em plataformas SaaS de RH e Admissão Digital, integrações, SQL Server e mensageria.
+- **Projetos:** FreightHub (em desenvolvimento), OrderEngine, Users API, NanoLink e SmartExchange, cada um com descrição, tecnologias e link para o repositório.
+- **Experiência:** linha do tempo profissional.
+- **Contato:** e-mail, LinkedIn, GitHub e currículo em PDF.
+- **Diagrama animado** do fluxo do OrderEngine (idempotência, Outbox, RabbitMQ e worker).
 
-- **Zero Build Step:** Construído em HTML5 semântico, Tailwind CSS (JIT via CDN) e Vanilla JS nativo. Carregamento ultra-rápido (< 200 ms) e deploy automático sem necessidade de pipelines pesados de build no Node.js.
-- **Visualizador Interativo de ADRs:** Modal com leitor de *Architectural Decision Records* embutido, permitindo navegar pelos trade-offs e decisões técnicas de cada projeto diretamente no navegador.
-- **Filtragem Reativa:** Seleção dinâmica de projetos por estilo arquitetural (Event-Driven, Clean Architecture, Vertical Slice).
-- **Design System Developer-Centric:** Interface escura refinada, tags de status com badges sincronizados com os pipelines do GitHub Actions e botões de cópia rápida para comandos de execução.
+## Como foi feito
 
----
+- Um único `index.html`, com HTML semântico, CSS próprio e um pouco de JavaScript puro. Não há build nem dependências.
+- Tema claro e escuro: segue o sistema e lembra a escolha manual.
+- Responsivo, com foco visível no teclado, e respeita a preferência de movimento reduzido.
+- Publicado pelo GitHub Pages a partir da branch `main`.
 
-## 📂 Estrutura do Repositório
+## Estrutura
 
 ```text
 epilef-azuos.github.io/
-├── index.html       # Single-Page Application (UI, filtros e visualizador de docs)
-└── README.md        # Documentação do repositório
+├── index.html                  # Página completa (estrutura, estilos e scripts)
+├── curriculo-felipe-assis.pdf  # Currículo para download
+└── README.md
+```
+
+## Rodar localmente
+
+Abra o `index.html` no navegador, ou sirva a pasta:
+
+```bash
+python -m http.server 8000
+# http://localhost:8000
+```
