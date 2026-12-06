@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Felipe Assis de Souza | Desenvolvedor .NET</title>
-  <meta name="description" content="Desenvolvedor .NET Full Stack com mais de 6 anos em plataformas SaaS de RH e Admissão Digital. Integrações, SQL Server, mensageria e arquitetura.">
+  <meta name="description" content="Desenvolvedor .NET Pleno com mais de 6 anos em plataformas SaaS de RH e Admissão Digital. APIs, integrações, SQL Server, mensageria e IA no desenvolvimento.">
   <meta property="og:title" content="Felipe Assis de Souza | Desenvolvedor .NET">
   <meta property="og:description" content="Integrações, SQL Server, mensageria e arquitetura em .NET. Projetos e experiência.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://epilef-azuos.github.io/">
+  <meta property="og:image" content="https://epilef-azuos.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23116149'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23fff'%3EFA%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,7 +287,7 @@
         <div>
           <p class="status"><span class="dot" aria-hidden="true"></span>Disponível para vagas remotas</p>
           <h1>Felipe Assis de Souza</h1>
-          <p class="role">Desenvolvedor .NET Full Stack</p>
+          <p class="role">Desenvolvedor .NET Pleno · APIs, integrações e mensageria</p>
           <p class="pitch">Há mais de 6 anos construo e mantenho plataformas SaaS de Admissão Digital e RH, do legado em ASP.NET MVC às Web APIs em .NET moderno. Meu forte é fazer sistemas conversarem com segurança: integrações, SQL Server e mensageria.</p>
           <div class="actions">
             <a class="btn primary" href="#projetos">Ver projetos</a>
@@ -320,7 +324,7 @@
         <h2 id="sobre-t">Sobre</h2>
         <div class="sec-body">
           <p class="lead">Passei minha carreira em produtos de RH: esteiras de admissão digital usadas por grandes empresas, com documentos, regras trabalhistas e dados sensíveis sob a LGPD. Lá aprendi a manter legado funcionando, otimizar SQL Server e integrar com folha de pagamento e departamento pessoal.</p>
-          <p class="lead">Hoje aprofundo arquitetura em projetos abertos no GitHub, todos com Docker, testes e CI. Escrevo especificações e registro decisões em ADRs antes de codar, e uso IA como ferramenta de trabalho, não como atalho.</p>
+          <p class="lead">Hoje aprofundo arquitetura em projetos abertos no GitHub, todos com Docker, testes e CI. Escrevo especificações e registro decisões em ADRs antes de codar (Spec-Driven Development), e uso IA como ferramenta de trabalho, não como atalho.</p>
           <div class="now">
             <h3>Agora</h3>
             <ul>
@@ -338,12 +342,12 @@
       <div class="wrap sec-head">
         <h2 id="comp-t">Competências</h2>
         <dl class="sec-body skills">
-          <div class="skill-row"><dt>Backend</dt><dd>C#, .NET 5 a 10, .NET Framework, ASP.NET Core Web API, ASP.NET MVC, Worker Services, Entity Framework Core, Dapper</dd></div>
-          <div class="skill-row"><dt>Arquitetura</dt><dd>Clean Architecture, DDD, CQRS, monólito modular, SOLID, Transactional Outbox, idempotência</dd></div>
+          <div class="skill-row"><dt>Backend</dt><dd>C#, .NET 8/9/10, .NET Framework, ASP.NET Core Web API, ASP.NET MVC, Worker Services, Entity Framework Core, Dapper</dd></div>
+          <div class="skill-row"><dt>Arquitetura</dt><dd>Clean Architecture, CQRS, monólito modular, SOLID, Design Patterns, Transactional Outbox, idempotência</dd></div>
           <div class="skill-row"><dt>Dados e mensageria</dt><dd>SQL Server, PostgreSQL, Redis, RabbitMQ, APIs REST e OpenAPI</dd></div>
-          <div class="skill-row"><dt>Qualidade e entrega</dt><dd>xUnit, Testcontainers, Docker, GitHub Actions, Git e code review</dd></div>
-          <div class="skill-row"><dt>Frontend</dt><dd>JavaScript, TypeScript, Razor, jQuery, HTML e CSS, Bootstrap</dd></div>
-          <div class="skill-row"><dt>Também</dt><dd>JWT, LGPD, Azure (fundamentos), Scrum e Kanban</dd></div>
+          <div class="skill-row"><dt>Qualidade e entrega</dt><dd>xUnit, Testcontainers, Docker, CI/CD com GitHub Actions e Azure DevOps, Grafana, Git e code review</dd></div>
+          <div class="skill-row"><dt>Frontend</dt><dd>JavaScript, Vue.js, Razor, jQuery, HTML e CSS, Bootstrap</dd></div>
+          <div class="skill-row"><dt>Também</dt><dd>IA no desenvolvimento (Spec-Driven Development, Claude Code), JWT, LGPD, Azure (fundamentos), Scrum e Kanban</dd></div>
         </dl>
       </div>
     </section>
@@ -415,6 +419,14 @@
                 <ul class="stack" aria-label="Tecnologias"><li>.NET 8</li><li>Clean Architecture</li><li>CQRS</li><li>JWT</li></ul>
               </div>
               <a class="repo-link" href="https://github.com/epilef-azuos/SpecDriven-UsersApi-DotNet8" target="_blank" rel="noopener">Repositório</a>
+            </li>
+            <li class="project">
+              <div>
+                <h3>Data Access Bench <span class="pill wip">Em desenvolvimento</span></h3>
+                <p>EF Core e Dapper medidos lado a lado com BenchmarkDotNet, nos mesmos cenários de leitura e escrita, para decidir com dados quando usar cada um.</p>
+                <ul class="stack" aria-label="Tecnologias"><li>.NET</li><li>EF Core</li><li>Dapper</li><li>BenchmarkDotNet</li></ul>
+              </div>
+              <a class="repo-link" href="https://github.com/epilef-azuos/dotnet-data-access-bench" target="_blank" rel="noopener">Repositório</a>
             </li>
             <li class="project">
               <div>
